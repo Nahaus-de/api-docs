@@ -6,7 +6,7 @@
 
 Welcome to the **Nahaus.de API V2** documentation! This repository contains comprehensive guides and documentation to help you start working with Nahaus.de's API as quickly as possible and support you in effectively integrating your software.
 
-**Documentation URL:** [Interactive Swagger UI](https://europe-west3-pool-nahaus-de.cloudfunctions.net/api-v2/docs/v2/)
+**Documentation URL:** [Interactive Swagger UI](https://europe-west3-pool-dev-nahaus-de.cloudfunctions.net/api-v2/docs/v2/)
 
 **Base URL:** `https://europe-west3-pool-nahaus-de.cloudfunctions.net` 
 
@@ -71,22 +71,16 @@ Authorization: Bearer [YOUR_ACCESS_TOKEN]
 
 *Manage address book contacts.*
 
-* **GET** `/api-v2/contacts`
-* *Query:* `limit` (default: 25)
-* *Description:* Get all contacts.
-
-
-* **GET** `/api-v2/contacts/{contactID}`
-* *Description:* Get details of a specific contact.
-
-
-* **PUT** `/api-v2/contacts/{contactID}`
-* *Body:* `Contact` object.
-* *Description:* Update a contact.
-
-
-* **DELETE** `/api-v2/contacts/{contactID}`
-* *Description:* Delete a contact.
+  * **GET** `/api-v2/contacts`
+      * *Query Params:* `limit`
+      * *Description:* Get all contacts.
+  * **GET** `/api-v2/contacts/{contactID}`
+      * *Description:* Get details of a specific contact.
+  * **PUT** `/api-v2/contacts/{contactID}`
+      * *Body:* `Contact` object.
+      * *Description:* Update a contact.
+  * **DELETE** `/api-v2/contacts/{contactID}`
+      * *Description:* Delete a contact.
 
 
 
@@ -94,22 +88,14 @@ Authorization: Bearer [YOUR_ACCESS_TOKEN]
 
 *Manage owners.*
 
-* **GET** `/api-v2/landlords`
-* *Description:* List all landlords.
-
-
-* **POST** `/api-v2/landlords`
-* *Body:* `Landlord` object.
-* *Description:* Create a new landlord.
-
-
-* **GET** `/api-v2/landlords/{landlordID}`
-* *Description:* Get Landlord by ID.
-
-
-* **PUT** `/api-v2/landlords/{landlordID}`
-* *Body:* `Landlord` object.
-* *Description:* Update an existing landlord.
+  * **GET** `/api-v2/landlords`
+      * *Description:* List all landlords.
+  * **POST** `/api-v2/landlords`
+      * *Body:* `Landlord` object.
+      * *Description:* Create a new landlord.
+  * **PUT** `/api-v2/landlords/{landlordID}`
+      * *Body:* `Landlord` object.
+      * *Description:* Update an existing landlord.
 
 
 
@@ -117,201 +103,134 @@ Authorization: Bearer [YOUR_ACCESS_TOKEN]
 
 *Manage facility managers.*
 
-* **GET** `/api-v2/managers`
-* *Description:* List all managers.
+  * **GET** `/api-v2/managers`
+      * *Description:* List all managers.
+  * **POST** `/api-v2/managers`
+      * *Body:* `Manager` object.
+      * *Description:* Create a new manager.
+  * **GET** `/api-v2/managers/{managerID}`
+      * *Description:* Get manager details.
+  * **PUT** `/api-v2/managers/{managerID}`
+      * *Body:* `Manager` object.
+      * *Description:* Update a manager.
+  * **DELETE** `/api-v2/managers/{managerID}`
+      * *Description:* Delete a manager.
 
+## 📝 MSA (Mieterselbstauskunft)
 
-* **POST** `/api-v2/managers`
-* *Body:* `Manager` object.
-* *Description:* Create a new manager.
+Manage tenancy applications.
 
-
-* **GET** `/api-v2/managers/{managerID}`
-* *Description:* Get manager details.
-
-
-* **PUT** `/api-v2/managers/{managerID}`
-* *Body:* `Manager` object.
-* *Description:* Update a manager.
-
-
-* **DELETE** `/api-v2/managers/{managerID}`
-* *Description:* Delete a manager.
-
-
-
-## 📝 MSA (Tenancy Application Management)
-
-*Mieterselbstauskunft.*
-
-* **GET** `/api-v2/msa`
-* *Description:* List MSA entries.
-
-
-* **POST** `/api-v2/msa`
-* *Body:* `MSA` object.
-* *Description:* Create a new MSA.
-
-
-* **GET** `/api-v2/msa/{msaID}`
-* *Description:* Get MSA by ID.
-
-
-* **PUT** `/api-v2/msa/{msaID}`
-* *Body:* `MSA` object.
-* *Description:* Update MSA.
-
-
-* **DELETE** `/api-v2/msa/{msaID}`
-* *Description:* Delete MSA.
-
-
+  * **GET** `/api-v2/msa`
+      * *Description:* List all applications.
+  * **POST** `/api-v2/msa`
+      * *Body:* `MSA` object.
+      * *Description:* Create a new application manually.
+  * **GET** `/api-v2/msa/{msaID}`
+      * *Description:* Get application details.
+  * **PUT** `/api-v2/msa/{msaID}`
+      * *Body:* `MSA` object.
+      * *Description:* Update status or details.
+  * **DELETE** `/api-v2/msa/{msaID}`
+      * *Description:* Delete an application.
 
 ## 📋 Scrumboards
 
-*Boards, Lists, and Cards.*
+Manage project boards, lists, and tasks.
 
-* **GET** `/api-v2/scrumboards`
-* *Query:* `limit`, `cursor`, `page`
-* *Description:* Get Scrumboards (Paginated).
-
-
-* **POST** `/api-v2/scrumboards`
-* *Body:* `Scrumboard` object.
-* *Description:* Create Scrumboard.
-
-
-* **GET** `/api-v2/scrumboards/{boardID}`
-* *Description:* Get Board By ID.
-
-
-* **PUT** `/api-v2/scrumboards/{boardID}`
-* *Body:* `Scrumboard` object.
-* *Description:* Update Board.
-
-
-* **DELETE** `/api-v2/scrumboards/{boardID}`
-* *Description:* Delete Board.
-
-
+  * **GET** `/api-v2/scrumboards`
+      * *Description:* List all boards.
+  * **POST** `/api-v2/scrumboards`
+      * *Body:* `Scrumboard` object.
+      * *Description:* Create a new board.
+  * **GET** `/api-v2/scrumboards/{boardID}`
+      * *Description:* Get board details.
+  * **PUT** `/api-v2/scrumboards/{boardID}`
+      * *Body:* `Scrumboard` object.
+      * *Description:* Update board settings.
 
 ### Scrumboard Cards
 
-* **GET** `/api-v2/scrumboards/{boardID}/cards`
-* *Query:* `limit`, `cursor`, `page`
-* *Description:* Get Cards for Board.
-
-
-* **POST** `/api-v2/scrumboards/{boardID}/cards`
-* *Body:* `ScrumboardCard` object.
-* *Description:* Create Card.
-
-
-* **PUT** `/api-v2/scrumboards/{boardID}/cards/{cardID}`
-* *Body:* `ScrumboardCard` object.
-* *Description:* Update Card.
-
-
-* **DELETE** `/api-v2/scrumboards/{boardID}/cards/{cardID}`
-* *Description:* Delete Card.
-
-
+  * **GET** `/api-v2/scrumboards/{boardID}/cards`
+      * *Description:* Get all cards for a specific board.
+  * **POST** `/api-v2/scrumboards/{boardID}/cards`
+      * *Body:* `ScrumboardCard` object.
+      * *Description:* Create a new card.
+  * **PUT** `/api-v2/scrumboards/{boardID}/cards/{cardID}`
+      * *Body:* `ScrumboardCard` object.
+      * *Description:* Update a card.
+  * **DELETE** `/api-v2/scrumboards/{boardID}/cards/{cardID}`
+      * *Description:* Delete a card.
 
 ## 🔔 Reminders
 
-*Time-based and recurring reminders.*
+Manage time-based and recurring reminders.
 
-* **GET** `/api-v2/reminders` (Paginated)
-* **POST** `/api-v2/reminders` (Body: `NahausReminder`)
-* **GET** `/api-v2/reminders/{reminderID}`
-* **PUT** `/api-v2/reminders/{reminderID}` (Body: `NahausReminder`)
-* **DELETE** `/api-v2/reminders/{reminderID}`
+  * **GET** `/api-v2/reminders`
+  * **POST** `/api-v2/reminders` (Body: `NahausReminder`)
+  * **GET** `/api-v2/reminders/{reminderID}`
+  * **PUT** `/api-v2/reminders/{reminderID}` (Body: `NahausReminder`)
+  * **DELETE** `/api-v2/reminders/{reminderID}`
 
 ## 📅 Calendars
 
-*Calendar management.*
+Calendar management.
 
-* **GET** `/api-v2/calendars` (Paginated)
-* **POST** `/api-v2/calendars` (Body: `NahausCalendar`)
-* **GET** `/api-v2/calendars/{calendarID}`
-* **PUT** `/api-v2/calendars/{calendarID}` (Body: `NahausCalendar`)
-* **DELETE** `/api-v2/calendars/{calendarID}`
+  * **GET** `/api-v2/calendars`
+  * **POST** `/api-v2/calendars` (Body: `NahausCalendar`)
+  * **GET** `/api-v2/calendars/{calendarID}`
+  * **PUT** `/api-v2/calendars/{calendarID}` (Body: `NahausCalendar`)
+  * **DELETE** `/api-v2/calendars/{calendarID}`
 
 ## 💶 Expenses
 
-*Financial expenses and invoices.*
+Financial expenses and invoices.
 
-* **GET** `/api-v2/expenses` (Paginated)
-* **POST** `/api-v2/expenses` (Body: `Expense`)
-* **GET** `/api-v2/expenses/{expenseID}`
-* **PUT** `/api-v2/expenses/{expenseID}` (Body: `Expense`)
-* **DELETE** `/api-v2/expenses/{expenseID}`
+  * **GET** `/api-v2/expenses`
+  * **POST** `/api-v2/expenses` (Body: `Expense`)
+  * **GET** `/api-v2/expenses/{expenseID}`
+  * **PUT** `/api-v2/expenses/{expenseID}` (Body: `Expense`)
+  * **DELETE** `/api-v2/expenses/{expenseID}`
 
-## 🏢 Properties
+## 🏢 Properties & Units
 
-*Real estate properties.*
+Manage Real Estate structure.
 
-* **GET** `/api-v2/properties`
-* *Description:* Get All Properties.
+  * **GET** `/api-v2/properties`
+      * *Description:* Get all real estate properties.
+  * **POST** `/api-v2/properties`
+      * *Description:* Create a property.
+  * **GET** `/api-v2/properties/{propertyID}`
+  * **PUT** `/api-v2/properties/{propertyID}`
+  * **DELETE** `/api-v2/properties/{propertyID}`
+  * **GET** `/api-v2/properties/{propertyID}/units`
+      * *Description:* Get all units belonging to a specific property.
+  * **POST** `/api-v2/properties/{propertyID}/units`
+  * **GET** `/api-v2/properties/{propertyID}/units/{unitID}`
+  * **PUT** `/api-v2/properties/{propertyID}/units/{unitID}`
+  * **DELETE** `/api-v2/properties/{propertyID}/units/{unitID}`
 
+## 👥 Tenants & Periods
 
-* **POST** `/api-v2/properties`
-* *Body:* `Property` object.
-* *Description:* Create Property.
+Manage rental periods and tenancies.
 
-
-* **GET** `/api-v2/properties/{propertyID}`
-* **PUT** `/api-v2/properties/{propertyID}`
-* **DELETE** `/api-v2/properties/{propertyID}`
-
-## 🚪 Units
-
-*Rental units.*
-
-* **GET** `/api-v2/properties/{propertyID}/units`
-* *Description:* Get Units of a Property.
-
-
-* **POST** `/api-v2/properties/{propertyID}/units`
-* *Body:* `Unit` object.
-* *Description:* Create Unit.
-
-
-* **GET** `/api-v2/properties/{propertyID}/units/{unitID}`
-* **PUT** `/api-v2/properties/{propertyID}/units/{unitID}`
-* **DELETE** `/api-v2/properties/{propertyID}/units/{unitID}`
-
-## 👥 Periods (Tenancies)
-
-*Rental periods and Tenancies.*
-
-* **GET** `/api-v2/periods/filtered/ended`
-* *Description:* Get ended periods.
-
-
-* **POST** `/api-v2/properties/{propertyID}/units/{unitID}/periods`
-* *Body:* `RentalPeriod` object.
-* *Description:* Create new rental period.
-
-
-* **GET** `/api-v2/properties/{propertyID}/units/{unitID}/periods/{periodID}`
-* *Description:* Get Period/Tenant Details.
-
-
-* **POST** `/api-v2/properties/{propertyID}/units/{unitID}/periods/{periodID}`
-* *Description:* Create Tenant in Period.
-
-
+  * **GET** `/api-v2/periods/filtered/ended`
+      * *Description:* Get rental periods that have ended.
+  * **POST** `/api-v2/properties/{propID}/units/{unitID}/periods`
+      * *Description:* Create a new rental period.
+  * **GET** `/api-v2/properties/{propID}/units/{unitID}/periods/{periodID}`
+      * *Description:* Get details of a specific rental period/tenant.
+  * **POST** `/api-v2/properties/{propID}/units/{unitID}/periods/{periodID}`
+      * *Description:* Create a tenant within an existing period.
 
 ## 🔑 Managements
 
-*Management contracts for units.*
+Manage property management contracts.
 
-* **GET** `/api-v2/properties/{propertyID}/units/{unitID}/managements`
-* **POST** `/api-v2/properties/{propertyID}/units/{unitID}/managements` (Body: `Management`)
-* **GET** `/api-v2/properties/{propertyID}/units/{unitID}/managements/{managementID}`
-* **PUT** `/api-v2/properties/{propertyID}/units/{unitID}/managements/{managementID}` (Body: `Management`)
-* **DELETE** `/api-v2/properties/{propertyID}/units/{unitID}/managements/{managementID}`
+  * **GET** `/api-v2/properties/{propID}/units/{unitID}/managements`
+  * **POST** `/api-v2/properties/{propID}/units/{unitID}/managements`
+  * **GET** `/api-v2/properties/{propID}/units/{unitID}/managements/{mgmtID}`
+  * **PUT** `/api-v2/properties/{propID}/units/{unitID}/managements/{mgmtID}`
+  * **DELETE** `/api-v2/properties/{propID}/units/{unitID}/managements/{mgmtID}`
 
 ## ⏲️ Meters & Readings
 
@@ -319,49 +238,46 @@ Authorization: Bearer [YOUR_ACCESS_TOKEN]
 
 ### Property Meters
 
-* **GET** `/api-v2/properties/{propertyID}/meters`
-* **POST** `/api-v2/properties/{propertyID}/meters` (Body: `Meter`)
-* **PUT** `/api-v2/properties/{propertyID}/meters/{meterID}` (Body: `Meter`)
-* **DELETE** `/api-v2/properties/{propertyID}/meters/{meterID}`
+  * **GET** `/api-v2/properties/{propertyID}/meters`
+  * **POST** `/api-v2/properties/{propertyID}/meters` (Body: `Meter`)
+  * **PUT** `/api-v2/properties/{propertyID}/meters/{meterID}` (Body: `Meter`)
+  * **DELETE** `/api-v2/properties/{propertyID}/meters/{meterID}`
 
 ### Unit Meters
 
-* **GET** `/api-v2/properties/{propertyID}/units/{unitID}/meters`
-* **POST** `/api-v2/properties/{propertyID}/units/{unitID}/meters` (Body: `Meter`)
-* **PUT** `/api-v2/properties/{propertyID}/units/{unitID}/meters/{meterID}` (Body: `Meter`)
-* **DELETE** `/api-v2/properties/{propertyID}/units/{unitID}/meters/{meterID}`
+  * **GET** `/api-v2/properties/{propertyID}/units/{unitID}/meters`
+  * **POST** `/api-v2/properties/{propertyID}/units/{unitID}/meters` (Body: `Meter`)
+  * **PUT** `/api-v2/properties/{propertyID}/units/{unitID}/meters/{meterID}` (Body: `Meter`)
+  * **DELETE** `/api-v2/properties/{propertyID}/units/{unitID}/meters/{meterID}`
 
 ### Meter Readings
 
-* **POST** `/api-v2/properties/{propertyID}/meters/{meterID}/readings`
-* *Body:* `MeterReading`
-
-
-* **POST** `/api-v2/properties/{propertyID}/units/{unitID}/meters/{meterID}/readings`
-* *Body:* `MeterReading`
-
-
+  * **POST** `/api-v2/properties/{propertyID}/meters/{meterID}/readings`
+      * *Body:* `MeterReading`
+      * *Description:* Add a reading to a Property Meter.
+  * **POST** `/api-v2/properties/{propertyID}/units/{unitID}/meters/{meterID}/readings`
+      * *Body:* `MeterReading`
+      * *Description:* Add a reading to a Unit Meter.
 
 ## 📂 Files
 
-*File and Folder management.*
+File and Folder management.
 
-* **GET** `/api-v2/files`
-* *Query:* `folderID`, `limit`, `page`.
+  * **GET** `/api-v2/files`
+      * *Query Params:* `parentId` (ID of folder), `limit`.
+      * *Description:* List files and folders.
+  * **POST** `/api-v2/files`
+      * *Body:* `FileMetadata`
+      * *Description:* Create a folder or upload file metadata.
+  * **GET** `/api-v2/files/{fileID}`
+      * *Description:* Get file details.
+  * **PUT** `/api-v2/files/{fileID}`
+      * *Body:* `FileMetadata`
+      * *Description:* Rename, move, or update a file.
+  * **DELETE** `/api-v2/files/{fileID}`
+      * *Description:* Delete a file or folder.
 
-
-* **POST** `/api-v2/files`
-* *Body:* `FileMetadata`.
-
-
-* **GET** `/api-v2/files/{fileID}`
-* **PUT** `/api-v2/files/{fileID}`
-* *Body:* `FileMetadata`.
-
-
-* **DELETE** `/api-v2/files/{fileID}`
-
----
+-----
 
 # Data Schemas (JSON Models)
 
